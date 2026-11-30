@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-schedule-monitor` will be documented in this file
 
+## 4.3.4 - 2026-11-30
+
+### What Changed
+
+* Replace the deprecated `spl_object_hash()` with `spl_object_id()` for in-memory scheduled-task metadata, by @wit3 in https://github.com/spatie/laravel-schedule-monitor/pull/145.
+
+Existing monitored-task records and name-based lookups are unchanged. No migration is needed.
+
+**Full Changelog**: https://github.com/spatie/laravel-schedule-monitor/compare/4.3.3...4.3.4
+
 ## 4.3.3 - 2026-11-06
 
 ### What's Changed
