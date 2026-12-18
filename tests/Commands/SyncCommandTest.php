@@ -256,6 +256,23 @@ it('can use custom grace time', function () {
     expect($syncedCronChecks[0]['grace_time_in_minutes'])->toEqual(15);
 });
 
+it('can sync a task whose timezone is a DateTimeZone object', function () {
+    TestKernel::registerScheduledTasks(function (Schedule $schedule) {
+        $schedule->command('dummy')->daily()->timezone(new DateTimeZone('Asia/Kolkata'));
+    });
+
+    $this->artisan(SyncCommand::class)->assertSuccessful();
+
+    $this->assertDatabaseHas('monitored_scheduled_tasks', [
+        'name' => 'dummy',
+        'timezone' => 'Asia/Kolkata',
+    ]);
+
+    $syncedCronChecks = $this->ohDear->getSyncedCronCheckAttributes();
+
+    expect($syncedCronChecks[0]['server_timezone'])->toEqual('Asia/Kolkata');
+});
+
 it('will not monitor tasks that should not be monitored', function () {
     TestKernel::registerScheduledTasks(function (Schedule $schedule) {
         $schedule->command('dummy')->everyMinute()->doNotMonitor();

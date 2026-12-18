@@ -104,6 +104,20 @@ it('can handle timezones', function (string $dateClass) {
     'immutable' => [CarbonImmutable::class],
 ]);
 
+it('can handle a timezone given as a DateTimeZone object', function () {
+    TestTime::freeze('Y-m-d H:i:s', '2020-02-01 00:00:00');
+
+    $event = app()->make(Schedule::class)
+        ->command('foo:bar')
+        ->daily()
+        ->timezone(new DateTimeZone('Asia/Kolkata'));
+
+    $task = ScheduledTaskFactory::createForEvent($event);
+
+    expect($task->timezone())->toEqual('Asia/Kolkata')
+        ->and($task->nextRunAt()->format('Y-m-d H:i:s'))->toEqual('2020-02-01 18:30:00');
+});
+
 it('loads monitoring state on first read and keeps a snapshot for that task', function () {
     $event = app(Schedule::class)->command('foo:bar')->hourly();
 
