@@ -4,6 +4,7 @@ namespace Spatie\ScheduleMonitor\Support\ScheduledTasks\Tasks;
 
 use Carbon\CarbonInterface;
 use Cron\CronExpression;
+use DateTimeZone;
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -194,7 +195,13 @@ abstract class Task
 
     public function timezone(): string
     {
-        return (string)$this->event->timezone;
+        $timezone = $this->event->timezone;
+
+        if ($timezone instanceof DateTimeZone) {
+            return $timezone->getName();
+        }
+
+        return (string)$timezone;
     }
 
     public function humanReadableCron(): string
