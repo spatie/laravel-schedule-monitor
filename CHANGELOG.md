@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-schedule-monitor` will be documented in this file
 
+## 4.3.5 - 2026-12-18
+
+### What Changed
+
+* Fix a crash when a scheduled task uses a `DateTimeZone` object by returning its timezone name in https://github.com/spatie/laravel-schedule-monitor/pull/146 by @codemaster844. This fixes schedule synchronization, task listing, and next-run calculations for those tasks.
+
+String timezone behavior and the object-ID metadata keys introduced in 4.3.4 are unchanged. No migration is needed.
+
+**Full Changelog**: https://github.com/spatie/laravel-schedule-monitor/compare/4.3.4...4.3.5
+
 ## 4.3.4 - 2026-11-30
 
 ### What Changed
@@ -229,7 +239,7 @@ Add Laravel 13.x support
 
 ### What's Changed
 
-* New method runsInBackground() added in  Spatie\ScheduleMonitor\Support\ScheduledTasks\Tasks\Task:class by @ravi289 in https://github.com/spatie/laravel-schedule-monitor/pull/105
+* New method runsInBackground() added in  Spatie\\ScheduleMonitor\\Support\\ScheduledTasks\\Tasks\\Task:class by @ravi289 in https://github.com/spatie/laravel-schedule-monitor/pull/105
 
 ### New Contributors
 
