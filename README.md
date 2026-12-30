@@ -395,7 +395,7 @@ These services can notify you when scheduled tasks do not run properly:
 - [thenping.me](https://thenping.me)
 - [Healthchecks.io](https://healthchecks.io)
 - [Cronitor](https://cronitor.io)
-- [Cronhub](https://cronhub.io/)
+- [WatchCron](https://watchcron.com)
 - [DeadMansSnitch](https://deadmanssnitch.com/)
 - [CronAlarm](https://www.cronalarm.com/)
 - [PushMon](https://www.pushmon.com/)
